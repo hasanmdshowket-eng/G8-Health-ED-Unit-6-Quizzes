@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 6 Quiz: Emotions and Stress</title>
+    <!-- Load Tailwind CSS for rapid, responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Apply Times New Roman font to the entire page, overriding Tailwind's default */
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #f0f7ff; /* Light, vivid blue background */
+        }
+
+        /* Custom styles for a vivid UI */
+        .title-gradient {
+            background: linear-gradient(to right, #0052d4, #4364f7, #6fb1fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            border-color: #2563eb;
+            background-color: #2563eb;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .tab-btn:not(.active) {
+            border-color: #d1d5db;
+            background-color: #f3f4f6;
+            color: #1e3a8a;
+        }
+        .tab-btn:not(.active):hover {
+            background-color: #e5e7eb;
+        }
+
+        .quiz-section {
+            display: none; /* Sections are hidden by default */
+        }
+        .quiz-section.active {
+            display: block; /* Active section is shown */
+        }
+
+        /* Style for the radio buttons and labels */
+        label.mcq-option {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-top: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        label.mcq-option:hover {
+            background-color: #f9fafb;
+            border-color: #9ca3af;
+        }
+        /* Style for when a radio button is checked */
+        input[type="radio"]:checked + span {
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+
+        input[type="radio"] {
+            /* Custom styled radio button */
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1.25em;
+            height: 1.25em;
+            border: 2px solid #6b7280;
+            border-radius: 50%;
+            outline: none;
+            margin-right: 0.75em;
+            transition: all 0.2s ease;
+            flex-shrink: 0; /* Prevent shrinking in flex container */
+        }
+
+        input[type="radio"]:checked {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            position: relative;
+        }
+        
+        /* Inner dot for custom radio */
+        input[type="radio"]:checked::after {
+            content: '';
+            display: block;
+            width: 0.6em;
+            height: 0.6em;
+            background-color: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden">
+        <!-- Header Section -->
+        <div class="p-8 bg-gray-50 border-b-2 border-gray-100">
+            <h1 class="text-4xl font-bold text-center title-gradient">
+                Unit 6 Quiz: Emotions and Stress
+            </h1>
+            <h2 class="text-2xl font-semibold text-center text-blue-800 mt-2">
+                แบบทดสอบหน่วยที่ 6: อารมณ์และความเครียด
+            </h2>
+            <p class="text-center text-lg text-gray-700 mt-4">
+                <strong>Instructions:</strong> Complete both quizzes. For Quiz 1, choose the best answer. For Quiz 2, write your answer in the space provided.
+            </p>
+            <p class="text-center text-lg text-gray-600">
+                <strong>คำแนะนำ:</strong> ทำแบบทดสอบทั้งสองส่วน สำหรับส่วนที่ 1 ให้เลือกคำตอบที่ดีที่สุด สำหรับส่วนที่ 2 ให้เขียนคำตอบลงในช่องว่าง
+            </p>
+        </div>
+
+        <!-- Student Name Input -->
+        <div class="p-6">
+            <label for="studentName" class="block text-xl font-semibold text-gray-800 mb-2">Student Name (ชื่อ-นามสกุล):</label>
+            <input type="text" id="studentName" class="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500" placeholder="Enter your full name here...">
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="flex border-b border-gray-200 px-6">
+            <button id="tab1btn" class="tab-btn active text-lg py-3 px-6 border-b-4 -mb-px">
+                Quiz 1: Multiple-Choice
+            </button>
+            <button id="tab2btn" class="tab-btn text-lg py-3 px-6 border-b-4 -mb-px">
+                Quiz 2: Short Answer
+            </button>
+        </div>
+
+        <!-- Quiz Content Area -->
+        <div class="p-6 md:p-8">
+            <!-- Quiz 1: Multiple-Choice Section -->
+            <div id="quiz1" class="quiz-section active">
+                <h3 class="text-3xl font-semibold text-blue-700 mb-6">Quiz 1: Multiple-Choice Questions (25 Questions)</h3>
+                <form id="quiz1Form" class="space-y-8">
+
+                    <!-- Q.1 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.1: Which definition best describes <strong>stress</strong>?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Remember that stress is defined by what *motivates* the state of mind.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q1" value="A"><span>A. A basic reaction to physical stimuli.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q1" value="B"><span>B. A state of mind motivated by stimulators.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q1" value="C"><span>C. A difficulty with decision-making.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q1" value="D"><span>D. The feeling of joy or love.</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.2 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.2: Which emotion is listed as a basic reaction to physical stimuli?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Consider the strong negative feelings listed alongside fear and anxiety.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q2" value="A"><span>A. Confidence</span></label>
+                            <label class="mcq-option"><input type="radio" name="q2" value="B"><span>B. Satisfaction</span></label>
+                            <label class="mcq-option"><input type="radio" name="q2" value="C"><span>C. Hope</span></label>
+                            <label class="mcq-option"><input type="radio" name="q2" value="D"><span>D. Sorrow</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.3 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.3: Which emotional characteristic is common among adolescents due to their stage of rapid change?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Focus on how quickly an adolescent's mood can shift or fluctuate.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q3" value="A"><span>A. They rarely experience conflicts with adults.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q3" value="B"><span>B. They are stable and rarely experience changes in emotion.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q3" value="C"><span>C. They are prone to feeling furious and experiencing conflicts with adults.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q3" value="D"><span>D. They consistently maintain a sense of humor.</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.4 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.4: Which factor is categorized as a cause of stress originating from one’s <strong>Physical State</strong>?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Think about issues related to one's physical body and health status.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q4" value="A"><span>A. Frustration</span></label>
+                            <label class="mcq-option"><input type="radio" name="q4" value="B"><span>B. Worry</span></label>
+                            <label class="mcq-option"><input type="radio" name="q4" value="C"><span>C. Drug addiction</span></label>
+                            <label class="mcq-option"><input type="radio" name="q4" value="D"><span>D. Desire for acceptance</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.5 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.5: Which factor is categorized as a cause of stress originating from one’s <strong>Mental State</strong>?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Consider internal emotional or cognitive struggles.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q5" value="A"><span>A. Weather conditions</span></label>
+                            <label class="mcq-option"><input type="radio" name="q5" value="B"><span>B. Hereditary changes</span></label>
+                            <label class="mcq-option"><input type="radio" name="q5" value="C"><span>C. Difficulty with decision-making</span></label>
+                            <label class="mcq-option"><input type="radio" name="q5" value="D"><span>D. Traffic jams</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.6 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.6: Which scenario is an example of a <strong>situational environmental</strong> cause of stress?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Situational causes relate to temporary, external events or disasters.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q6" value="A"><span>A. Old age</span></label>
+                            <label class="mcq-option"><input type="radio" name="q6" value="B"><span>B. Malnutrition</span></label>
+                            <label class="mcq-option"><input type="radio" name="q6" value="C"><span>C. Examinations</span></label>
+                            <label class="mcq-option"><input type="radio" name="q6" value="D"><span>D. Floods</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.7 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.7: Which symptom is classified as a <strong>Physical Symptom</strong> of stress?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Recall the symptoms related to breathing and heart rate.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q7" value="A"><span>A. Feeling discouraged</span></label>
+                            <label class="mcq-option"><input type="radio" name="q7" value="B"><span>B. Hyperventilation</span></label>
+                            <label class="mcq-option"><input type="radio" name="q7" value="C"><span>C. Pessimism</span></label>
+                            <label class="mcq-option"><input type="radio" name="q7" value="D"><span>D. Feeling bored</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.8 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.8: Which symptom is classified as a <strong>Mental Symptom</strong> of stress?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> This symptom involves feeling isolated from others.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q8" value="A"><span>A. Lack of appetite</span></label>
+                            <label class="mcq-option"><input type="radio" name="q8" value="B"><span>B. Insomnia</span></label>
+                            <label class="mcq-option"><input type="radio" name="q8" value="C"><span>C. Wanting to be isolated</span></label>
+                            <label class="mcq-option"><input type="radio" name="q8" value="D"><span>D. Rapid heartbeat</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.9 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.9: Untreated, long-term stress can potentially lead to which serious physical illness?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Think about illnesses related to blood pressure regulation.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q9" value="A"><span>A. Neurotic Disorders</span></label>
+                            <label class="mcq-option"><input type="radio" name="q9" value="B"><span>B. High blood pressure (hypertension)</span></label>
+                            <label class="mcq-option"><input type="radio" name="q9" value="C"><span>C. Accepting reality</span></label>
+                            <label class="mcq-option"><input type="radio" name="q9" value="D"><span>D. Improved digestion</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.10 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.10: In severe cases, untreated stress may lead to psychosis. What is a characteristic of psychosis?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Psychosis involves losing touch with what is real.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q10" value="A"><span>A. Experiencing anxiety and depression.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q10" value="B"><span>B. Being detached from reality.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q10" value="C"><span>C. Having a rapid heartbeat.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q10" value="D"><span>D. Being able to control one's emotions.</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.11 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.11: The ability to control your emotions, have self-respect, and accept both success and disappointment defines which characteristic of good mental health?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> This focuses on internal understanding and acceptance.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q11" value="A"><span>A. Knowing and Understanding Other People.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q11" value="B"><span>B. Knowing and Understanding Yourself.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q11" value="C"><span>C. Being Able to Face Problems and Accept Reality.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q11" value="D"><span>D. Having flexible muscles.</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.12 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.12: Which characteristic defines good mental health related to relationships with others?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Focus on social skills and considering others' feelings.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q12" value="A"><span>A. Having self-respect.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q12" value="B"><span>B. Being satisfied with your actions.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q12" value="C"><span>C. Being over-confident.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q12" value="D"><span>D. Considering others’ feelings.</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.13 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.13: Which is a physical symptom of a mental health problem related to muscular pain?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> This pain often occurs in the upper body due to tension.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q13" value="A"><span>A. Feeling lonely</span></label>
+                            <label class="mcq-option"><input type="radio" name="q13" value="B"><span>B. Muscular pain (shoulder, neck)</span></label>
+                            <label class="mcq-option"><input type="radio" name="q13" value="C"><span>C. Abnormal excretory system behavior</span></label>
+                            <label class="mcq-option"><input type="radio" name="q13" value="D"><span>D. Feeling worthless</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.14 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.14: Early treatment for stress is crucial. Which practice is listed as a key part of early treatment?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> This involves restoring the body's energy levels.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q14" value="A"><span>A. Exercising</span></label>
+                            <label class="mcq-option"><input type="radio" name="q14" value="B"><span>B. Becoming isolated</span></label>
+                            <label class="mcq-option"><input type="radio" name="q14" value="C"><span>C. Seeking fame</span></label>
+                            <label class="mcq-option"><input type="radio" name="q14" value="D"><span>D. Being too serious with everything</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.15 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.15: Taking just five minutes of efficient rest helps manage stress because it primarily does what?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Consider the immediate benefit to the central nervous system.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q15" value="A"><span>A. Increases muscle tension.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q15" value="B"><span>B. Relaxes the brain.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q15" value="C"><span>C. Causes dizziness.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q15" value="D"><span>D. Prevents all neurotic disorders.</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.16 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.16: What is the recommended sleep duration per day for an adult?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Recall the specific range provided for grown individuals.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q16" value="A"><span>A. 4–6 hours</span></label>
+                            <label class="mcq-option"><input type="radio" name="q16" value="B"><span>B. 7–8 hours</span></label>
+                            <label class="mcq-option"><input type="radio" name="q16" value="C"><span>C. 8–10 hours</span></label>
+                            <label class="mcq-option"><input type="radio" name="q16" value="D"><span>D. More than 12 hours</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.17 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.17: Which guideline is recommended for ensuring good sleep hygiene?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Think about minimizing stimulation right before sleeping.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q17" value="A"><span>A. Drink milk right before going to bed.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q17" value="B"><span>B. Keep a regular sleep schedule.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q17" value="C"><span>C. Watch TV during bedtime.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q17" value="D"><span>D. Smoke cigarettes before sleeping.</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.18 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.18: Research indicates that students who exercise more show better learning outcomes and less sickness, along with which other positive outcome?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> This relates to personal growth and maturity.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q18" value="A"><span>A. Decrease in blood flow.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q18" value="B"><span>B. Development in maturity.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q18" value="C"><span>C. Increase in anxiety.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q18" value="D"><span>D. Rapid heartbeat.</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.19 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.19: Which activity is *not* a competitive activity, making it appropriate for the relaxation technique described?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Relaxation should involve non-competitive, personal activities.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q19" value="A"><span>A. Stopping from daily activities to allow rest.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q19" value="B"><span>B. Joining a football league.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q19" value="C"><span>C. Running a marathon.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q19" value="D"><span>D. Playing a competitive sport.</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.20 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.20: Which physiological change occurs in the body after successfully relaxing?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Focus on changes related to the respiratory system.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q20" value="A"><span>A. Increase in oxygen needed.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q20" value="B"><span>B. Slower breathing and lower blood pressure.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q20" value="C"><span>C. Increase in sweat.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q20" value="D"><span>D. Brain centers enter a higher alert state.</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.21 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.21: In the muscle relaxation technique, how long should an individual hold a muscle tense before releasing?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Recall the short, specific time frame mentioned in the process steps.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q21" value="A"><span>A. 1–2 seconds</span></label>
+                            <label class="mcq-option"><input type="radio" name="q21" value="B"><span>B. 5–7 seconds</span></label>
+                            <label class="mcq-option"><input type="radio" name="q21" value="C"><span>C. 10–12 seconds</span></label>
+                            <label class="mcq-option"><input type="radio" name="q21" value="D"><span>D. 15–20 seconds</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.22 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.22: According to the source, laughing for 10 seconds is equivalent to how many minutes of rowing?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Remember the specific short duration comparison provided in the research.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q22" value="A"><span>A. 1 minute</span></label>
+                            <label class="mcq-option"><input type="radio" name="q22" value="B"><span>B. 3 minutes</span></label>
+                            <label class="mcq-option"><input type="radio" name="q22" value="C"><span>C. 5 minutes</span></label>
+                            <label class="mcq-option"><input type="radio" name="q22" value="D"><span>D. 15 minutes</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.23 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.23: Which specific chemical released by the body due to laughter helps regulate learning, mood, and sleep?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> This chemical is known for mood stabilization and regulating sleep cycles.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q23" value="A"><span>A. Dopamine</span></label>
+                            <label class="mcq-option"><input type="radio" name="q23" value="B"><span>B. Cortisone</span></label>
+                            <label class="mcq-option"><input type="radio" name="q23" value="C"><span>C. Adrenaline</span></label>
+                            <label class="mcq-option"><input type="radio" name="q23" value="D"><span>D. Serotonin</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.24 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.24: When practicing meditation, what is the recommended position for the hands?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Recall the specific recommended stacking order for the hands and legs.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q24" value="A"><span>A. Hands on the knees.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q24" value="B"><span>B. Right hand on top of left.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q24" value="C"><span>C. Hands behind the head.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q24" value="D"><span>D. Left hand on top of right.</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Q.25 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.25: The ability to perceive and understand others' feelings, expressions, and tone of voice relates to which guideline for solving emotional problems?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> This focuses on external awareness and empathy.</p>
+                        <div class="space-y-2 mt-4 text-lg">
+                            <label class="mcq-option"><input type="radio" name="q25" value="A"><span>A. Knowing Your Own Emotions.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q25" value="B"><span>B. Being Self-Motivated.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q25" value="C"><span>C. Recognizing Other People's Emotions.</span></label>
+                            <label class="mcq-option"><input type="radio" name="q25" value="D"><span>D. Managing Your Emotions.</span></label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Quiz 2: Short Answer Section -->
+            <div id="quiz2" class="quiz-section">
+                <h3 class="text-3xl font-semibold text-blue-700 mb-6">Quiz 2: Short Answer Questions (15 Questions)</h3>
+                <form id="quiz2Form" class="space-y-8">
+
+                    <!-- Q.1 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.1: Provide one example of a negative emotion listed as a basic reaction to physical stimuli.</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> This includes feelings like hate, fear, or anxiety.</p>
+                        <input type="text" id="sq1" name="sq1" class="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 mt-2" placeholder="Write your answer here...">
+                    </div>
+
+                    <!-- Q.2 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.2: The Department of Mental Health defines stress as a state of mind motivated by what?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Stress is caused by external factors that activate the mind.</p>
+                        <input type="text" id="sq2" name="sq2" class="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 mt-2" placeholder="Write your answer here...">
+                    </div>
+
+                    <!-- Q.3 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.3: List one long-term effect of stress on an individual's health beyond physical illness.</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Stress affects physical, mental, and what other type of health?</p>
+                        <input type="text" id="sq3" name="sq3" class="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 mt-2" placeholder="Write your answer here...">
+                    </div>
+
+                    <!-- Q.4 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.4: Name one social/cultural factor that can trigger stress.</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> These relate to rules, learning, and tradition.</p>
+                        <input type="text" id="sq4" name="sq4" class="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 mt-2" placeholder="Write your answer here...">
+                    </div>
+
+                    <!-- Q.5 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.5: When stress is not treated, it can lead to anxiety, depression, and neurasthenia. What is the classification for these types of disorders?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> These are listed as the less severe category of mental health issues.</p>
+                        <input type="text" id="sq5" name="sq5" class="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 mt-2" placeholder="Write your answer here...">
+                    </div>
+
+                    <!-- Q.6 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.6: Which characteristic of good mental health involves adapting to new environments and facing problems with consideration?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> This focuses on action and response to reality.</p>
+                        <input type="text" id="sq6" name="sq6" class="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 mt-2" placeholder="Write your answer here...">
+                    </div>
+
+                    <!-- Q.7 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.7: Frowning, lack of concentration, and shaking hands are symptoms of which type of mental health problem?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Classify these symptoms based on whether they affect the body or the feelings.</p>
+                        <input type="text" id="sq7" name="sq7" class="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 mt-2" placeholder="Write your answer here...">
+                    </div>
+
+                    <!-- Q.8 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.8: How many hours of sleep are recommended daily for children?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> The range for children is slightly longer than that for adults (7–8 hours).</p>
+                        <input type="text" id="sq8" name="sq8" class="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 mt-2" placeholder="Write your answer here...">
+                    </div>
+
+                    <!-- Q.9 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.9: What is one activity listed as a way to relax and release stress, according to the diagram?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> This includes personal leisure activities like going out or reading.</p>
+                        <input type="text" id="sq9" name="sq9" class="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 mt-2" placeholder="Write your answer here...">
+                    </div>
+
+                    <!-- Q.10 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.10: Physical relaxation helps slow the release of which two "fight or flight" hormones from the adrenal gland?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> These hormones are cortisone and what other 'A' hormone?</p>
+                        <input type="text" id="sq10" name="sq10" class="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 mt-2" placeholder="Write your answer here...">
+                    </div>
+
+                    <!-- Q.11 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.11: What term is given to the conscious attempt at laughter used to treat diseases?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> This is known as a specific type of therapy.</p>
+                        <input type="text" id="sq11" name="sq11" class="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 mt-2" placeholder="Write your answer here...">
+                    </div>
+
+                    <!-- Q.12 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.12: Laughter helps the body release dopamine. Name one specific benefit of dopamine mentioned in the source material.</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> Dopamine benefits include learning, movement, and stress relief, among others.</p>
+                        <input type="text" id="sq12" name="sq12" class="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 mt-2" placeholder="Write your answer here...">
+                    </div>
+
+                    <!-- Q.13 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.13: When managing your mind (meditation), what single word should be chanted in your mind as you breathe *out*?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> The chant follows the pattern Budh (in) and... (out).</p>
+                        <input type="text" id="sq13" name="sq13" class="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 mt-2" placeholder="Write your answer here...">
+                    </div>
+
+                    <!-- Q.14 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.14: Which basis for controlling emotions involves being able to manage feelings like anger and irritation, and practicing patience?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> This requires knowing how to delay response.</p>
+                        <input type="text" id="sq14" name="sq14" class="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 mt-2" placeholder="Write your answer here...">
+                    </div>
+
+                    <!-- Q.15 -->
+                    <div class="p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <p class="text-xl font-bold text-gray-900">Q.15: To keep a good relationship with others, one must possess good what skills?</p>
+                        <p class="text-lg text-gray-600 italic my-2"><strong>Hint:</strong> This relates to the ability to effectively share and understand information.</p>
+                        <input type="text" id="sq15" name="sq15" class="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:ring-1 focus:ring-blue-500 mt-2" placeholder="Write your answer here...">
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Download Section -->
+        <div class="p-8 bg-gray-100 border-t-2 border-gray-200">
+            <h3 class="text-2xl font-semibold text-center text-gray-800">Complete Your Exam</h3>
+            <p class="text-lg text-center text-gray-600 mt-2">When you have answered all questions, click the button below to download your answer sheet.</p>
+            <p class="text-lg text-center text-gray-600">เมื่อตอบคำถามครบทุกข้อแล้ว ให้คลิกปุ่มด้านล่างเพื่อดาวน์โหลดกระดาษคำตอบ</p>
+            <div class="flex justify-center mt-6">
+                <button id="downloadButton" class="px-10 py-4 text-xl font-bold text-white bg-green-600 rounded-lg shadow-lg hover:bg-green-700 transition-all duration-300 transform hover:scale-105">
+                    Download Answer Sheet (.doc)
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // JavaScript for Tab Functionality
+        const tab1Btn = document.getElementById('tab1btn');
+        const tab2Btn = document.getElementById('tab2btn');
+        const quiz1Section = document.getElementById('quiz1');
+        const quiz2Section = document.getElementById('quiz2');
+
+        tab1Btn.addEventListener('click', () => {
+            tab1Btn.classList.add('active');
+            tab2Btn.classList.remove('active');
+            quiz1Section.classList.add('active');
+            quiz2Section.classList.remove('active');
+        });
+
+        tab2Btn.addEventListener('click', () => {
+            tab2Btn.classList.add('active');
+            tab1Btn.classList.remove('active');
+            quiz2Section.classList.add('active');
+            quiz1Section.classList.remove('active');
+        });
+
+        // JavaScript for Download Functionality
+        const downloadButton = document.getElementById('downloadButton');
+        downloadButton.addEventListener('click', downloadAnswers);
+
+        function downloadAnswers() {
+            const studentNameInput = document.getElementById('studentName');
+            const studentName = studentNameInput.value.trim() || 'No_Name_Entered';
+            
+            if (studentName === 'No_Name_Entered') {
+                studentNameInput.classList.add('border-red-500', 'ring-red-500');
+                studentNameInput.focus();
+                // We won't use alert, but we can show a message or just highlight the box
+                console.warn("Student name is missing.");
+                return; // Stop the download if name is missing
+            } else {
+                 studentNameInput.classList.remove('border-red-500', 'ring-red-500');
+            }
+
+            let docContent = `
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Answer Sheet</title>
+                    <style>
+                        body { 
+                            font-family: 'Times New Roman', Times, serif; 
+                            font-size: 12pt; 
+                            margin: 2cm;
+                        }
+                        h1 { font-size: 18pt; font-weight: bold; }
+                        h2 { font-size: 16pt; font-weight: bold; margin-top: 20px; border-bottom: 1px solid #000; padding-bottom: 5px; }
+                        p { margin: 8px 0; }
+                        strong { font-weight: bold; }
+                    </style>
+                </head>
+                <body>
+                    <h1>Unit 6: Emotions and Stress - Answer Sheet</h1>
+                    <p><strong>Student Name:</strong> ${escapeHTML(studentName)}</p>
+                    <hr>
+                    
+                    <h2>Quiz 1: Multiple-Choice Questions</h2>
+            `;
+
+            // Loop through Quiz 1 questions
+            for (let i = 1; i <= 25; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const answer = selected ? selected.value : '(No Answer)';
+                docContent += `<p><strong>Q.${i}:</strong> ${answer}</p>`;
+            }
+
+            docContent += `<h2>Quiz 2: Short Answer Questions</h2>`;
+
+            // Loop through Quiz 2 questions
+            for (let i = 1; i <= 15; i++) {
+                const input = document.getElementById(`sq${i}`);
+                const answer = input.value.trim() ? input.value.trim() : '(No Answer)';
+                docContent += `<p><strong>Q.${i}:</strong> ${escapeHTML(answer)}</p>`;
+            }
+
+            docContent += `</body></html>`;
+
+            // Function to escape basic HTML characters
+            function escapeHTML(str) {
+                return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+            }
+
+            // Create Blob and Download Link
+            // Using application/msword type hints to the OS to open with Word
+            const blob = new Blob([docContent], { type: 'application/msword' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            
+            // Clean up student name for filename
+            const safeFilename = studentName.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+            link.download = `Answer_Sheet_Unit6_${safeFilename}.doc`;
+
+            // Trigger download
+            document.body.appendChild(link);
+            link.click();
+            
+            // Clean up
+            document.body.removeChild(link);
+            URL.revokeObjectURL(link.href);
+        }
+    </script>
+
+</body>
+</html>
